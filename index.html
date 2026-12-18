@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《信息系统分析与设计》· ClassFlow 优化版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">《信息系统分析与设计》· ClassFlow 优化版
+      <small>信息资源管理专业 · 期末上机成果 · 学号 2503408030</small></div>
+    <nav>
+      <a href="#home">首页</a>
+      <a href="#run">运行</a>
+      <a href="#improve">改进</a>
+      <a href="#data">数据</a>
+      <a href="https://github.com/wincent928/-" target="_blank" rel="noopener noreferrer">仓库</a>
+      <a href="https://dsdh-ar.github.io/ISAD/html教材/index.html" target="_blank" rel="noopener noreferrer">原教材站</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="kicker">CLASSFLOW · 课堂数据仓与公平考核增强 v2.1</span>
+    <h1>从模糊原型到真实课堂可用</h1>
+    <p>本成果以教材站 ClassFlow v1.0 模糊原型为基线，聚焦<b>过程化数据入仓</b>与<b>考核公平性</b>两大方向，
+       保留原站青蓝视觉风格与全部既有功能，完成 A1–A5 五项增量优化，并通过 43 项自动化断言与现场可复现演示验证。</p>
+    <div class="btnrow" style="margin-top:18px">
+      <button type="button" class="btn" id="heroStart">▶ 立即体验（展开右下角工具）</button>
+      <a class="btn ghost" href="https://github.com/wincent928/-" target="_blank" rel="noopener noreferrer" style="color:#fff;border-color:rgba(255,255,255,.6)">查看源码仓库</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <h2 class="section-title">运行与验证</h2>
+  <div class="run-shell" id="run">
+    <div class="run-head">
+      <h3 style="margin:0">原型就在本页 · 右下角 ClassFlow 悬浮条即为入口</h3>
+      <span class="run-badge">无需联网</span><span class="run-badge">无需构建</span><span class="run-badge">Mock 数据</span>
+    </div>
+    <div class="metric-row">
+      <div class="metric"><b>5</b><span>改进项 A1–A5</span></div>
+      <div class="metric"><b>43</b><span>测试断言全通过</span></div>
+      <div class="metric"><b>8</b><span>云端互动接口</span></div>
+      <div class="metric"><b>4</b><span>入仓数据类别</span></div>
+    </div>
+    <h4 class="cf-h4">快速体验（现场演示按此顺序）</h4>
+    <ol class="step-list">
+      <li>点击右下角 <b>CF ClassFlow</b> 胶囊按钮展开工具栏。</li>
+      <li>「名单」：粘贴含重复学号 / 非法学号 / 空专业的名单，观察 A1 体检高亮与「成功 N 行 / 跳过 M 行」汇总。</li>
+      <li>「互动」：本标签选<b>学生</b>进入；复制本页到新标签选<b>教师</b>（教师口令课堂现场公布，源码仅存 SHA-256 摘要）。</li>
+      <li>教师发布题目 → 学生作答（重复提交被拒）→ 教师查看占比 / 正确率 / 导出 CSV（A3 / A4）。</li>
+      <li>教师点「归档课堂数据」，选择仓库目录，生成考勤 / 弹幕 / 题目 / 答卷四类 JSON（A5，学号脱敏）。</li>
+    </ol>
+    <div class="callout warn">
+      <b>数据边界</b>：考试期间云端采用本地 Mock，<b>不得对线上生产数据执行写入 / 删除</b>。上传功能仅用于演示仓库提交流程，请勿填入真实 PAT 写入课程仓库。
+    </div>
+  </div>
+
+  <h2 class="section-title">五项优化改进</h2>
+  <div class="grid9" id="improve">
+    <div class="ch-card ready"><span class="no">A1 · 数据质量</span><h3>名单导入健壮性</h3>
+      <p>学号 8–12 位校验、重复检测高亮、专业缺省「未填写」、成功 / 跳过汇总与原因明细。</p></div>
+    <div class="ch-card ready"><span class="no">A2 · 互动体验</span><h3>云端同步可靠性</h3>
+      <p>按已见最大 id 去重、连续失败 3 次降级、回可见补拉、单通道防定时器叠加。</p></div>
+    <div class="ch-card ready"><span class="no">A3 · 安全公平</span><h3>教师身份改进</h3>
+      <p>移除明文口令比对，SHA-256 摘要校验，源码与控制台不含凭据，UI 明示安全边界。</p></div>
+    <div class="ch-card ready"><span class="no">A4 · 统计增强</span><h3>答题评价统计</h3>
+      <p>各选项人数与占比、正确率、空状态、CSV 导出，中文不乱码。</p></div>
+    <div class="ch-card ready"><span class="no">A5 · 数据入仓</span><h3>过程数据归档</h3>
+      <p>考勤 / 弹幕 / 题目 / 答卷四类 JSON 纳入仓库 data/，学号脱敏、可版本化追溯。</p></div>
+    <div class="ch-card ready"><span class="no">+ · 无障碍</span><h3>移动端与键盘可达</h3>
+      <p>375px 宽度实测不溢出，点击区 ≥ 40px，焦点高对比，保留原五类功能。</p></div>
+  </div>
+
+  <h2 class="section-title">过程化课堂数据入仓</h2>
+  <div class="run-shell" id="data">
+    <h3>仓库 data/ 目录 · 四类文本数据（可阅读 / 可版本化 / 可追溯）</h3>
+    <table class="kv-table">
+      <thead><tr><th>类别</th><th>文件路径</th><th>字段口径</th><th>隐私处理</th></tr></thead>
+      <tbody>
+        <tr><td>考勤</td><td><code class="inline">data/attendance/考勤_时间戳.json</code></td><td>序号 / 学号 / 姓名 / 专业 / 状态 / 备注</td><td>学号脱敏 2503****01</td></tr>
+        <tr><td>弹幕</td><td><code class="inline">data/danmaku/弹幕_时间戳.json</code></td><td>id / 昵称 / 内容 / 可见 / 时间</td><td>仅昵称，无学号</td></tr>
+        <tr><td>题目</td><td><code class="inline">data/questions/题目_时间戳.json</code></td><td>id / 题干 / 选项 / 正确答案 / 发布时间</td><td>答案列教师可见</td></tr>
+        <tr><td>答卷</td><td><code class="inline">data/answers/答卷_时间戳.json</code></td><td>题目id / 昵称 / 选项 / 时间</td><td>仅昵称，无学号</td></tr>
+      </tbody>
+    </table>
+    <p class="cf-sub">提交频率：教师触发归档时生成；冲突处理：时间戳文件名避免覆盖；回滚：Git 版本历史可回退任意一次归档。</p>
+  </div>
+
+  <h2 class="section-title">与原教材站的关系</h2>
+  <div class="feature-list">
+    <div class="feature"><b>视觉一致</b>：复用教材站青蓝主题（#0E2F3A / #0F6E8C / #F27A4E）、topbar + hero 渐变、圆角卡片，风格无缝衔接。</div>
+    <div class="feature"><b>功能兼容</b>：保留 v1.0 名单导入 / 考勤标记 / 上传 / 弹幕 / 练习五类功能，A1–A5 在其上增量改进，零回归。</div>
+    <div class="feature"><b>技术同构</b>：原生 HTML / JS，无框架、无构建；<code class="inline">classflow.js</code> 与 <code class="inline">classflow-cloud.js</code> 8 方法签名不变。</div>
+    <div class="feature"><b>嵌入方式</b>：教材站 <code class="inline">html教材/index.html</code> 通过相对路径引入两脚本，本成果为独立运行优化版，可直接替换脚本文件集成。</div>
+  </div>
+
+  <div class="note">
+    本页为可运行优化版；完整过程文档（D1–D8：规划 / 需求 / 设计 / 实施 / 测试 / 交付 / AI 交互证明）将随后补充至仓库。
+  </div>
+
+</main>
+
+<div class="footer">
+  《信息系统分析与设计》期末上机 · ClassFlow 优化版 v2.1 · 信息资源管理专业 · 2026 学年第一学期<br>
+  原生 HTML / JS · 青蓝主题与教材站一致 · A1–A5 全部实现 · 43 项自动化测试通过
+</div>
+
+<script src="classflow-cloud.js"></script>
+<script src="classflow.js"></script>
+<script>
+  document.getElementById('heroStart').addEventListener('click', function(){
+    var toggle = document.getElementById('cfToggle');
+    if(toggle){ toggle.click(); toggle.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  });
+</script>
+</body>
+</html>
